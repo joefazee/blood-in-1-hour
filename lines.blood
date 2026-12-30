@@ -1,0 +1,13 @@
+namespace hour.lines
+
+pub enum BadLine { NotTwoParts, BadPages }
+
+pub fn to_line(title: str, pages: u64) -> str {
+    "$pages,$title"
+}
+
+pub fn from_line(line: str) -> (str, u64) fails { BadLine } {
+    let parts = line.split_once(",") catch { _ => fail .NotTwoParts }
+    let pages = std.num.parse_u64(parts.before) catch { _ => fail .BadPages }
+    (parts.after, pages)
+}

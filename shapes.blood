@@ -1,0 +1,25 @@
+namespace hour.shapes
+
+pub trait Area {
+    fn area(shape: Self) -> u64
+}
+
+pub struct Square { side: u64 }
+pub struct Room { width: u64, length: u64 }
+
+impl Area for Square {
+    fn area(shape: Self) -> u64 { shape.side * shape.side }
+}
+
+impl Area for Room {
+    fn area(shape: Self) -> u64 { shape.width * shape.length }
+}
+
+fn paint<T: Area>(shape: T) -> str {
+    "${shape.area() / 10 + 1} buckets"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say(paint(Square { side: 5 }))
+    hour.say(paint(Room { width: 6, length: 9 }))
+}

@@ -1,0 +1,14 @@
+namespace hour.texts
+
+pub fn main() needs { std.sys.Stdio } {
+    let title = "The Lord of the Rings"
+    let words = title.split(" ")
+    hour.say("${words.len()} words, the last is ${words[4]}")
+
+    let short = ""
+    for word in words {
+        if word.len() > 3 { short.push(word) }
+    }
+    hour.say(short)
+    hour.say(title[4..8])
+}

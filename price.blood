@@ -1,0 +1,10 @@
+namespace hour.price
+
+fn with_tax(euros: u64) -> u64 needs { std.sys.Stdio } {
+    hour.say("somebody asked for a price")
+    euros * 119 / 100
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say("${with_tax(100)} euros")
+}

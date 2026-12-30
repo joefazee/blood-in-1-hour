@@ -1,0 +1,29 @@
+namespace hour.primes
+
+fn count_primes(limit: u64) -> u64 {
+    let found: u64 = 0
+    for n in 2..limit {
+        let prime = true
+        let d: u64 = 2
+        while d * d <= n && prime {
+            if n % d == 0 { prime = false }
+            d += 1
+        }
+        if prime { found += 1 }
+    }
+    found
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } {
+    let jobs = Vec.filled<u64>(8, 2_000_000)
+
+    provide { std.tasks.PoolTasks } {
+        let alone = std.time.Timer.start()
+        let a = jobs.map { n => count_primes(n) }
+        hour.say("alone: ${alone.elapsed_ms()} ms, ${a[0]} primes")
+
+        let together = std.time.Timer.start()
+        let b = std.tasks.par_map(jobs) { n => count_primes(n) }
+        hour.say("together: ${together.elapsed_ms()} ms, ${b[0]} primes")
+    }
+}

@@ -1,0 +1,19 @@
+namespace hour.payments
+
+pub enum Payment {
+    Cash
+    Card { digits: str }
+    Transfer { bank: str, days: u64 }
+}
+
+fn wait(p: Payment) -> u64 {
+    match p {
+        .Cash | .Card { .. } => 0
+        .Transfer { days, .. } => days
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let p = Payment.Transfer { bank: "Lagos Bank", days: 2 }
+    hour.say("${wait(p)} days")
+}

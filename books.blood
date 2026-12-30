@@ -1,0 +1,31 @@
+namespace hour.books
+
+@derive(Show)
+pub struct Book {
+    title: str
+    pages: u64
+    lent_to: Option<str> = .None
+}
+
+pub fn Book.time(b: Book) -> (u64, u64) {
+    let minutes = b.pages * 2
+    (minutes / 60, minutes % 60)
+}
+
+pub fn Book.lend(mut b: Book, name: str) {
+    b.lent_to = .Some(name.clone())
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let book = Book { title: "Dune", pages: 412 }
+    hour.say("${book.title} has ${book.pages} pages")
+
+    let (hours, minutes) = book.time()
+    hour.say("$hours hours and $minutes minutes")
+
+    book.lend("Grace")
+    if book.lent_to is .Some(name) {
+        hour.say("$name has it")
+    }
+    hour.say("$book")
+}

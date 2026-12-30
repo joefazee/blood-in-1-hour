@@ -1,0 +1,12 @@
+namespace hour.likes
+
+pub fn main() needs { std.sys.Stdio } {
+    let likes = Mutex.new<u64>(0)
+
+    provide { std.tasks.PoolTasks } {
+        std.tasks.par_for([1u64, 2, 3, 4]) { _ =>
+            likes.with { mut n => n += 1 }
+        }
+    }
+    hour.say("${Mutex.into_inner(move likes)} likes")
+}

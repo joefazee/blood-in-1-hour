@@ -1,0 +1,7 @@
+namespace hour.diary
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    let file = std.sys.Fs.open("diary.txt", .Append)?
+    defer std.sys.Fs.close_quiet(move file)
+    std.sys.Fs.write_all(file, "Today I learned Blood.\n")?
+}

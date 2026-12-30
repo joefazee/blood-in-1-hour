@@ -1,0 +1,15 @@
+namespace hour.doors
+
+pub enum Door { Open, Closed, Locked }
+
+fn enter(door: Door) -> str {
+    match door {
+        .Open => "come in"
+        .Closed => "push"
+        .Locked => "find the key"
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say(enter(Door.Closed))
+}

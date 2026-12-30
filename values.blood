@@ -1,0 +1,17 @@
+namespace hour.values
+
+pub fn main() needs { std.sys.Stdio } {
+    let price: u64 = 40
+    price += 2
+    hour.say("The book costs $price euros")
+
+    let shipping = 5
+    hour.say("With shipping: ${price + shipping}")
+
+    let city = "Zürich"
+    hour.say("$city: ${city.len()} bytes")
+
+    let seats: u8 = 255
+    seats += 1
+    hour.say("$seats seats")
+}

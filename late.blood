@@ -1,0 +1,10 @@
+namespace hour.late
+
+/// Days since 1970.
+pub fn today() -> i64 needs { std.sys.Clock } {
+    std.time.wall_ns() / 86_400_000_000_000
+}
+
+pub fn is_late(lent_on: i64) -> bool needs { std.sys.Clock } {
+    today() - lent_on > 14
+}

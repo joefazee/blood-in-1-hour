@@ -1,0 +1,16 @@
+namespace hour.lists
+
+pub fn main() needs { std.sys.Stdio } {
+    let prices: Vec<u64> = [12, 80, 45]
+    prices.push(7)
+    hour.say("${prices.len()} prices, the first is ${prices[0]}")
+
+    for p in mut prices { p += 1 }
+    let cheap = [p for p in prices if p < 50]
+    hour.say("cheap: $cheap")
+
+    let stock = Map.new<str, u64>()
+    stock.insert("Dune", 3)
+    hour.say("Dune: ${stock.get("Dune") ?? 0}")
+    hour.say("Emma: ${stock.get("Emma") ?? 0}")
+}

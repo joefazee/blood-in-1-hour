@@ -1,0 +1,28 @@
+namespace hour.ages
+
+pub enum BadAge {
+    NotANumber
+    TooHigh { age: u64 }
+}
+
+fn parse_age(text: str) -> u64 fails { BadAge } {
+    let age = std.num.parse_u64(text) catch { _ => fail .NotANumber }
+    if age > 150 { fail .TooHigh(age) }
+    age
+}
+
+fn next_birthday(text: str) -> u64 fails { BadAge } {
+    parse_age(text)? + 1
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say("${parse_age("36") ?? 0}")
+    hour.say("${parse_age("old") ?? 0}")
+
+    try {
+        hour.say("${next_birthday("200")?}")
+    } catch {
+        BadAge.NotANumber => hour.say("that's not a number")
+        BadAge.TooHigh(age) => hour.say("$age? Congratulations!")
+    }
+}

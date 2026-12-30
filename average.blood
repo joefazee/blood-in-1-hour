@@ -1,0 +1,14 @@
+namespace hour.average
+
+fn average(numbers: [u64]) -> u64
+    requires numbers.len() > 0
+{
+    let sum: u64 = 0
+    for n in numbers { sum += dbg(n) }
+    sum / numbers.len()
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say("${average([4, 8, 6])}")
+    hour.say("${average([])}")
+}

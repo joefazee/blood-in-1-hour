@@ -1,0 +1,13 @@
+namespace hour.lines
+
+test "Dune survives the trip" {
+    let (title, pages) = from_line(to_line("Dune", 412))?
+    assert title == "Dune"
+    assert pages == 412
+}
+
+test "every book survives the trip" (seed: u64, mut t: std.Tape) {
+    let book = t.ascii(12)
+    let (title, _) = from_line(to_line(book, 412)) ?? ("nothing", 0)
+    assert title == book
+}

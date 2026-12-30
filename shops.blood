@@ -1,0 +1,19 @@
+namespace hour.shops
+
+fn ask(name: str, price: u64, ms: i64) -> str
+    needs { std.tasks.Tasks }
+    fails { std.tasks.Cancelled }
+{
+    std.tasks.sleep(std.time.millis(ms))?
+    "$name: $price euros"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.tasks.Cancelled } {
+    provide { std.tasks.PoolTasks } {
+        let (a, b) = all { ask("Lagos", 40, 900)?, ask("Berlin", 38, 900)? }
+        hour.say("$a, $b")
+
+        let first = race { ask("Lagos", 40, 900)?, ask("Berlin", 38, 300)? }
+        hour.say("the first was $first")
+    }
+}

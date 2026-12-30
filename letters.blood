@@ -1,0 +1,21 @@
+namespace hour.letters
+
+fn send(move letter: str) needs { std.sys.Stdio } {
+    hour.say("sent: $letter")
+}
+
+fn count(letter: str) -> u64 {
+    letter.len()
+}
+
+fn sign(mut letter: str) {
+    letter.push(", yours, Ada")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let letter = "Dear Grace"
+    hour.say("${count(letter)} bytes")
+    sign(mut letter)
+    send(letter.clone())
+    send(move letter)
+}

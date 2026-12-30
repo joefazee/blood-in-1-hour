@@ -1,0 +1,35 @@
+namespace hour.flow
+
+fn size(pages: u64) -> str {
+    if pages < 100 { "short" } else { "long" }
+}
+
+fn when(days: u64) -> str {
+    match days {
+        0 => "today"
+        1 | 2 => "soon"
+        n if n < 14 => "in $n days"
+        _ => "one day"
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say("40 pages: ${size(40)}")
+    hour.say("400 pages: ${size(400)}")
+
+    for days in [0u64, 2, 9, 40] {
+        hour.say("$days: ${when(days)}")
+    }
+
+    let sum: u64 = 0
+    for n in 1..=100 { sum += n }
+    hour.say("1 to 100: $sum")
+
+    let left: u64 = 240
+    let evenings: u64 = 0
+    while left > 0 {
+        left -= 60
+        evenings += 1
+    }
+    hour.say("$evenings evenings")
+}

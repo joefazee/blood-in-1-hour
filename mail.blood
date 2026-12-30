@@ -1,0 +1,19 @@
+namespace hour.mail
+
+pub service Mail {
+    fn send(to: str, text: str)
+}
+
+pub layer ScreenMail: Mail needs { std.sys.Stdio } {
+    fn send(to: str, text: str) { hour.say("to $to: $text") }
+}
+
+pub fn welcome(name: str) needs { Mail } {
+    Mail.send(name, "Welcome, $name!")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { ScreenMail } {
+        welcome("Ada")
+    }
+}

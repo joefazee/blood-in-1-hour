@@ -1,0 +1,23 @@
+namespace hour.stack
+
+pub struct Stack<T> {
+    priv items: Vec<T>
+}
+
+pub fn Stack.push<T>(mut s: Stack<T>, move item: T) {
+    s.items.push(move item)
+}
+
+pub fn Stack.pop<T>(mut s: Stack<T>) -> Option<T> {
+    s.items.try_pop()
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let pages: Stack<str> = Stack { items: [] }
+    pages.push("home")
+    pages.push("shop")
+
+    hour.say(pages.pop() ?? "nothing")
+    hour.say(pages.pop() ?? "nothing")
+    hour.say(pages.pop() ?? "nothing")
+}

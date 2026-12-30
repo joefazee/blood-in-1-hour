@@ -1,0 +1,13 @@
+namespace hour.filters
+
+pub fn main() needs { std.sys.Stdio } {
+    let prices: Vec<u64> = [12, 80, 45, 7, 99]
+    let limit = 50
+
+    let cheap = prices.filter { p => p < limit }
+    let labels = cheap.map { p => "$p euros" }
+    let total = cheap.fold(0) { sum, p => sum + p }
+
+    hour.say(std.text.join(labels, ", "))
+    hour.say("together $total")
+}

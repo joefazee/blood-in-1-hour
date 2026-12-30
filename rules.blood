@@ -1,0 +1,19 @@
+namespace hour.rules
+
+type Percent = u64 where self <= 100
+
+fn discount(price: u64, off: Percent) -> u64 {
+    price - price * off / 100
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    hour.say("${discount(80, Percent(25))} euros")
+
+    for typed in [50u64, 120] {
+        if Percent.check(typed) is .Some(off) {
+            hour.say("${discount(80, off)} euros")
+        } else {
+            hour.say("$typed percent? No.")
+        }
+    }
+}

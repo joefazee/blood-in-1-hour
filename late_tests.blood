@@ -1,0 +1,12 @@
+namespace hour.late
+
+test "a book is late after two weeks" {
+    provide { std.sys.Clock.Test } {
+        let lent_on = today()
+        std.sys.Clock.Test.advance(std.time.seconds(14 * 86_400))
+        assert !is_late(lent_on)
+
+        std.sys.Clock.Test.advance(std.time.seconds(86_400))
+        assert is_late(lent_on)
+    }
+}
